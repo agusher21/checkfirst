@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheckFirst — Is this link safe?</title>
+<meta name="description" content="Paste a link or phone number from a chat message. Get a plain-language verdict: SAFE, CAUTION, or AVOID, with the reasons.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23145c3a'/%3E%3Cpath d='M30 52l14 14 26-30' stroke='white' stroke-width='11' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✓</span>
+      <div>
+        <h1>CheckFirst</h1>
+        <p class="tagline" data-i18n="tagline">Got a strange link or number in a chat? Check it before you tap.</p>
+      </div>
+    </div>
+    <button id="langToggle" class="lang" type="button" aria-label="Switch language">ID</button>
+  </header>
+
+  <section class="card checker">
+    <label class="label" for="input" data-i18n="label">Paste the link or phone number</label>
+    <div class="row">
+      <input id="input" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="https://…  or  +62 812-…">
+      <button id="checkBtn" class="check" type="button" data-i18n="check">Check</button>
+    </div>
+
+    <p class="examples-label" data-i18n="examples">Try an example:</p>
+    <div class="chips">
+      <button class="chip" type="button" data-example="https://www.bca.co.id">
+        <span class="dot good"></span><span data-i18n="exSafe">A real bank site</span>
+      </button>
+      <button class="chip" type="button" data-example="https://bca-verifikasi-aman.xyz/klaim-hadiah">
+        <span class="dot bad"></span><span data-i18n="exFake">A fake bank look-alike</span>
+      </button>
+      <button class="chip" type="button" data-example="https://bit.ly/3xK9pQz">
+        <span class="dot warn"></span><span data-i18n="exShort">A shortened link</span>
+      </button>
+      <button class="chip" type="button" data-example="+62 812-9047-3816">
+        <span class="dot good"></span><span data-i18n="exPhone">A phone number</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="result" class="card result" hidden aria-live="polite">
+    <div id="badge" class="badge safe">
+      <span id="badgeIcon" aria-hidden="true">✓</span>
+      <span id="badgeText">SAFE</span>
+    </div>
+    <p id="checkedWhat" class="checked"></p>
+    <ul id="reasons" class="reasons"></ul>
+    <div class="next">
+      <strong data-i18n="nextTitle">What to do next</strong>
+      <p id="nextStep"></p>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2 data-i18n="howTitle">How it works</h2>
+    <p data-i18n="howBody">CheckFirst reads the shape of the address itself: fake brand names, hidden destinations, look-alike letters, download tricks, and words used to rush you. It runs entirely on this page. Nothing you paste is sent anywhere.</p>
+    <p class="fine" data-i18n="fine">It cannot see inside a shortened link or look up who owns a phone number. A SAFE result means no warning signs were found, not a guarantee.</p>
+  </section>
+
+  <footer>
+    <p>CheckFirst · Syntax Hacks 2026</p>
+  </footer>
+</main>
+<script src="analyzer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
